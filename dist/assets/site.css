@@ -177,3 +177,7 @@ details[open]{background:#061712;border-color:#376956}
 @media(min-width:1051px){.navlinks{gap:12px}.theme-label{display:none}.theme-choice{min-width:32px}}
 @media(max-width:1050px){.nav{flex-wrap:wrap;padding:3px 0;gap:8px}.menu{display:inline-flex;align-items:center;min-height:44px}.header .nav>.btn{display:none}.navlinks{width:100%;flex-wrap:wrap;gap:6px;padding:8px 0 12px;border-top:1px solid var(--line)}.navlinks a{min-height:44px;padding:11px 12px}.navlinks a[aria-current=page]:after{display:none}.js .navlinks:not(.open){display:none}.only-mobile{display:inline-flex}.theme-picker{flex-basis:100%;width:100%;grid-column:1/-1;justify-content:flex-start;gap:5px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px;flex-wrap:wrap}.theme-choice{min-width:44px;padding:6px 8px}.theme-name{display:inline;font-size:.79rem}.theme-label{margin-right:2px}}
 @media(max-width:350px){.theme-picker{gap:2px}.theme-choice{padding-inline:5px;gap:5px}.theme-name{font-size:.73rem}.theme-label{flex-basis:100%}}
+
+/* Foto de mentoria: preservar enquadramento integral. */
+.hero .hero-art img{aspect-ratio:3/2;object-fit:contain;object-position:center;max-height:none;filter:none;background:#10251e}
+.hero .hero-art:after{background:linear-gradient(0deg,#08110b70,transparent 30%)}
