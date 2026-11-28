@@ -20,7 +20,7 @@ def make_preview(root, dist):
     for route,p in pages.items():
         for url, data in assets.items():p['body']=p['body'].replace(data,'OFFLINE_ASSET:'+url)
     payload=json.dumps({'pages':pages,'assets':assets},ensure_ascii=False).replace('<','\\u003c')
-    css=(root/'assets/site.css').read_text();js=(root/'assets/site.js').read_text()
+    css=(root/'assets/site.css').read_text();js=(root/'assets/site.js').read_text();theme=(root/'assets/theme.js').read_text()
     initial=pages['/']['body']
     for url,data in assets.items():
         if url=='/assets/logo.png':
@@ -41,5 +41,5 @@ function showRoute(){
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#main"]');if(!a)return;e.preventDefault();const main=document.getElementById('main');if(main){main.tabIndex=-1;main.focus();main.scrollIntoView();}});
 window.addEventListener('hashchange',showRoute);if(location.hash&&location.hash!=='#/')showRoute();
 '''
-    html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Código Lucrativo — Preview offline</title><style>'+css+'</style></head><body><div id="offline-root">'+initial+'</div><script type="application/json" id="offline-data">'+payload+'</script><script>'+js+'\n'+router+'</script></body></html>'
+    html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Código Lucrativo — Preview offline</title><script>'+theme+'</script><style>'+css+'</style></head><body><div id="offline-root">'+initial+'</div><script type="application/json" id="offline-data">'+payload+'</script><script>'+js+'\n'+router+'</script></body></html>'
     (root/'preview.html').write_text(html,encoding='utf-8')

@@ -48,3 +48,7 @@ Consulte `docs/REVISAO-V5.md` para alterações e validações.
 ## Identidade visual original
 
 A marca original foi restaurada no cabeçalho, rodapé, favicon e compartilhamento. Consulte `docs/IDENTIDADE-VISUAL.md`.
+
+## Temas de aparência
+
+Padrão, Claro (Premium Hybrid) e Escuro, com preferência persistente no navegador. Consulte `docs/TEMAS.md`.
