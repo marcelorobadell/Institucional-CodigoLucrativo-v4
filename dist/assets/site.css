@@ -181,3 +181,18 @@ details[open]{background:#061712;border-color:#376956}
 /* Foto de mentoria: preservar enquadramento integral. */
 .hero .hero-art img{aspect-ratio:3/2;object-fit:contain;object-position:center;max-height:none;filter:none;background:#10251e}
 .hero .hero-art:after{background:linear-gradient(0deg,#08110b70,transparent 30%)}
+
+/* Carrossel fotográfico das áreas de atuação: independente do tema. */
+.areas-carousel .shell{max-width:900px}
+.areas-carousel .areas-track{display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px;overscroll-behavior-x:contain;touch-action:pan-x pan-y;align-items:stretch;padding:2px 0}
+.areas-track::-webkit-scrollbar{display:none}
+.areas-carousel .areas-track>.card,:root[data-theme="light"] .areas-carousel .areas-track>.card{flex:0 0 100%;min-width:0;min-height:218px;scroll-snap-align:start;scroll-snap-stop:always;padding:24px;justify-content:center;background:linear-gradient(90deg,rgba(0,15,12,.94) 0%,rgba(0,15,12,.78) 55%,rgba(0,15,12,.60) 100%),var(--area-photo,none) center/cover no-repeat,#062e25;color:#fff;border-color:#416b58;transform:none;box-shadow:none;transition:none}
+.areas-carousel .areas-track>.card p,:root[data-theme="light"] .areas-carousel .areas-track>.card p{color:#f0f5f1;max-width:55ch}
+.areas-carousel .areas-track>.card h3{color:#fff}
+.areas-carousel .areas-track>.card .index,:root[data-theme="light"] .areas-carousel .areas-track>.card .index{color:#f2d48f}
+.areas-carousel .areas-track>.card .link,:root[data-theme="light"] .areas-carousel .areas-track>.card .link{color:#79f5ad;margin-top:8px;min-height:44px}
+.areas-controls{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+.areas-controls button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;padding:0;font-size:1.2rem;line-height:1;display:grid;place-items:center;flex:none}
+.areas-controls .areas-dot{font-size:.6rem;border:0;background:transparent;opacity:.55;width:32px}
+.areas-controls .areas-dot[aria-current=true]{opacity:1;color:var(--accent);font-size:.85rem}
+@media(max-width:600px){.areas-carousel .areas-track{gap:13px}.areas-carousel .areas-track>.card,:root[data-theme="light"] .areas-carousel .areas-track>.card{padding:18px;min-height:215px}.areas-controls{gap:4px}}

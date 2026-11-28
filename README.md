@@ -52,3 +52,7 @@ A marca original foi restaurada no cabeçalho, rodapé, favicon e compartilhamen
 ## Temas de aparência
 
 Padrão, Claro (Premium Hybrid) e Escuro, com preferência persistente no navegador. Consulte `docs/TEMAS.md`.
+
+## Carrossel de áreas de atuação
+
+Consulte `docs/CARROSSEL-AREAS.md` para a origem das fotografias e a configuração offline.

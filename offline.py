@@ -16,6 +16,10 @@ def make_preview(root, dist):
         body=re.sub(r'(src|href)="(/assets/[^"<>]+)"',lambda m:m[1]+'="'+embed(m[2])+'"',body)
         body=re.sub(r'href="(/[^"<>]*)"',lambda m:'href="#'+m[1]+'"',body)
         route='/'+str(f.relative_to(dist)).replace('index.html','');pages[route]={'title':title,'body':body}
+    # Optional cached photographs for the areas carousel.
+    for name in ('tecnologia','mentoria','educacao'):
+        url='/assets/area-'+name+'.jpg'
+        if (dist/url.lstrip('/')).is_file():embed(url)
     # De-duplicate base64 images across all templates using placeholders.
     for route,p in pages.items():
         for url, data in assets.items():p['body']=p['body'].replace(data,'OFFLINE_ASSET:'+url)
