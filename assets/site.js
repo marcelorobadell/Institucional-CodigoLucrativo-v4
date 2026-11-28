@@ -1,9 +1,32 @@
 'use strict';
 document.documentElement.classList.add('js');
 let pageController;
+let revealObserver;
+function initMotion(){
+ if(revealObserver) revealObserver.disconnect();
+ const main=document.querySelector('main');
+ if(!main)return;
+ main.classList.remove('motion-ready');
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const targets=Array.from(main.querySelectorAll('.hero-grid>div:first-child>*,.hero-art,.pagehead .shell>*,.section-heading,.card,.feature,.split>div,.institution-call .actions,.faq>details'))
+ .filter(el=>!el.closest('details:not([open])'));
+ // Only animate elements below or inside the viewport; never hide content above it.
+ revealObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');revealObserver.unobserve(entry.target);}}},{rootMargin:'0px 0px -12px 0px',threshold:0});
+ main.classList.add('motion-ready');
+ targets.forEach(el=>{
+  el.classList.add('reveal-item');
+  if(el.getBoundingClientRect().bottom<0)return;
+  const siblings=Array.from(el.parentElement.children).filter(node=>targets.includes(node));
+  el.style.setProperty('--reveal-delay',`${Math.min(siblings.indexOf(el),3)*65}ms`);
+  el.classList.add('reveal-pending');revealObserver.observe(el);
+ });
+ // Reveal immediately on keyboard focus, including when a link jumps into view.
+ main.addEventListener('focusin',e=>{const node=e.target.closest('.reveal-pending');if(node){node.classList.remove('reveal-pending');revealObserver?.unobserve(node);}},{signal:pageController.signal});
+}
 function initPage(){
 if(pageController)pageController.abort();pageController=new AbortController();
 const signal=pageController.signal;
+initMotion();
 const menu=document.querySelector('.menu'), nav=document.querySelector('.navlinks');
 if(menu&&nav){const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();menu.focus()}},{signal})}
 const form=document.querySelector('#briefing');

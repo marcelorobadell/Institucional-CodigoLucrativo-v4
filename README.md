@@ -40,3 +40,7 @@ Abra `preview.html` diretamente no navegador: arquivo único com as 17 páginas,
 - `/recursos-premium/` apresenta o treinamento e encaminha à página `/recursos-premium/metodo-vdi/`, à área do aluno e aos depoimentos.
 - `/portfolio/` reúne os projetos tecnológicos (QR Studio, LinkFree, CobraFlux e LandingPRO). O Método VDI não integra essa listagem.
 - `hierarchy.py` aplica a reorganização depois da revisão Slim. As versões anteriores da home e soluções estão preservadas em `docs/acervo-editorial/` e não são publicadas. A prévia agora inclui 17 páginas. A URL do VDI mudou; se a rota antiga tiver sido publicada fora deste ambiente, configure redirecionamento permanente para a nova.
+
+## V5 — refinamento visual
+
+Consulte `docs/REVISAO-V5.md` para alterações e validações.

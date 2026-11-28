@@ -30,7 +30,7 @@ function showRoute(){
  const p=offline.pages[key]||offline.pages['/404.html'];
  document.title=p.title+' — Preview offline';
  document.getElementById('offline-root').innerHTML=p.body.replace(/OFFLINE_ASSET:(\\/assets\\/[^"<>]+)"/g,(m,key)=>offline.assets[key]+'"');
- initPage(); window.scrollTo(0,0);
+ window.scrollTo({top:0,left:0,behavior:"instant"}); initPage();
  const main=document.getElementById('main');if(main){main.tabIndex=-1;main.focus({preventScroll:true});}
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#main"]');if(!a)return;e.preventDefault();const main=document.getElementById('main');if(main){main.tabIndex=-1;main.focus();main.scrollIntoView();}});
