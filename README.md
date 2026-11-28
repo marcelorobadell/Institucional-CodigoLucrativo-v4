@@ -44,3 +44,7 @@ Abra `preview.html` diretamente no navegador: arquivo único com as 17 páginas,
 ## V5 — refinamento visual
 
 Consulte `docs/REVISAO-V5.md` para alterações e validações.
+
+## Identidade visual original
+
+A marca original foi restaurada no cabeçalho, rodapé, favicon e compartilhamento. Consulte `docs/IDENTIDADE-VISUAL.md`.

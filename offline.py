@@ -22,9 +22,14 @@ def make_preview(root, dist):
     payload=json.dumps({'pages':pages,'assets':assets},ensure_ascii=False).replace('<','\\u003c')
     css=(root/'assets/site.css').read_text();js=(root/'assets/site.js').read_text()
     initial=pages['/']['body']
-    for url,data in assets.items():initial=initial.replace('OFFLINE_ASSET:'+url,data)
+    for url,data in assets.items():
+        if url=='/assets/logo.png':
+            initial=initial.replace('src="OFFLINE_ASSET:'+url+'"','src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-offline-asset="'+url+'"')
+        else:
+            initial=initial.replace('OFFLINE_ASSET:'+url,data)
     router='''
 const offline=JSON.parse(document.getElementById('offline-data').textContent);
+document.querySelectorAll('[data-offline-asset]').forEach(img=>{img.src=offline.assets[img.dataset.offlineAsset];img.removeAttribute('data-offline-asset');});
 function showRoute(){
  const key=location.hash.slice(1)||'/'; if(key==='main')return;
  const p=offline.pages[key]||offline.pages['/404.html'];
