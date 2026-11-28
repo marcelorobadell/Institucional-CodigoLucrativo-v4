@@ -52,14 +52,14 @@ function initAreasCarousel(signal){
  const dots=cards.map((card,i)=>button('Mostrar '+card.querySelector('h3').textContent,'●','areas-dot'));
  const next=button('Próximo','›','areas-arrow');track.after(controls);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let index=0,timer=0,paused=reduced.matches,hover=false,visible=!('IntersectionObserver' in window),raf=0,observer;
+ let index=0,timer=0,paused=reduced.matches,hover=false,visible=!('IntersectionObserver' in window),raf=0,observer,firstAdvance=true;
  const stop=()=>{clearTimeout(timer);timer=0;};
  const update=()=>{dots.forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Retomar rotação':'Pausar rotação');};
  const go=(i,instant=false)=>{index=(i+cards.length)%cards.length;track.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:instant||reduced.matches?'instant':'smooth'});update();};
- const start=()=>{stop();if(!paused&&!hover&&visible&&!document.hidden&&!signal.aborted)timer=setTimeout(()=>{go(index+1,index===cards.length-1);start();},3000);};
- const halt=()=>{paused=true;stop();update();};
+ const start=()=>{stop();const running=!paused&&!hover&&visible&&!document.hidden&&!signal.aborted;next.classList.toggle('areas-next-hint',running&&firstAdvance&&!reduced.matches);if(running)timer=setTimeout(()=>{firstAdvance=false;next.classList.remove('areas-next-hint');go(index+1,index===cards.length-1);start();},5000);};
+ const halt=()=>{paused=true;firstAdvance=false;next.classList.remove('areas-next-hint');stop();update();};
  track.addEventListener('pointerdown',halt,{signal});track.addEventListener('focusin',halt,{signal});
- section.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;stop();}},{signal});
+ section.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;start();}},{signal});
  section.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;start();}},{signal});
  track.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const pos=track.scrollLeft;index=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-pos)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-pos)?i:best,0);update();});},{passive:true,signal});
  prev.addEventListener('click',()=>{halt();go(index-1)},{signal});next.addEventListener('click',()=>{halt();go(index+1)},{signal});

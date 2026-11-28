@@ -196,3 +196,8 @@ details[open]{background:#061712;border-color:#376956}
 .areas-controls .areas-dot{font-size:.6rem;border:0;background:transparent;opacity:.55;width:32px}
 .areas-controls .areas-dot[aria-current=true]{opacity:1;color:var(--accent);font-size:.85rem}
 @media(max-width:600px){.areas-carousel .areas-track{gap:13px}.areas-carousel .areas-track>.card,:root[data-theme="light"] .areas-carousel .areas-track>.card{padding:18px;min-height:215px}.areas-controls{gap:4px}}
+
+/* Sinalização discreta até o primeiro avanço automático. */
+@keyframes areas-next-pulse{0%,100%{background:#03d660;color:#00060d;box-shadow:0 0 0 0 #03d66066}50%{background:var(--panel);color:#03d660;box-shadow:0 0 0 5px #03d66022}}
+.areas-controls .areas-next-hint{border-color:#03d660;animation:areas-next-pulse 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.areas-controls .areas-next-hint{animation:none}}

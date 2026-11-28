@@ -1,6 +1,6 @@
 # Carrossel — Áreas de atuação
 
-Exclusivo da Home. Avança a cada 3 segundos enquanto visível, pausa ao toque, foco, interação manual e quando a aba está oculta. Pausa ao passar o mouse e retoma ao sair, salvo pausa manual. Seleção por deslize nativo, setas, indicadores e teclado; botão de retomar. Preferência de movimento reduzido desativa a rotação inicial. Os links e textos originais permanecem.
+Exclusivo da Home. A seta direita pulsa em verde durante a espera pelo primeiro avanço automático, parando no primeiro avanço ou interação manual. Avança a cada 5 segundos enquanto visível, pausa ao toque, foco, interação manual e quando a aba está oculta. Pausa ao passar o mouse e retoma ao sair, salvo pausa manual. Seleção por deslize nativo, setas, indicadores e teclado; botão de retomar. Preferência de movimento reduzido desativa a rotação inicial. Os links e textos originais permanecem.
 
 ## Fotografias
 - Desenvolvimento: Nemuel Sereti — https://www.pexels.com/photo/programming-code-on-laptop-screen-6424590/
