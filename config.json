@@ -1,0 +1,16 @@
+{
+  "site_url": "https://codigolucrativo.site",
+  "hotmart_url": "",
+  "student_url": "",
+  "contact_email": "",
+  "whatsapp_number": "",
+  "legal_name": "",
+  "cnpj": "",
+  "testimonials": [],
+  "portfolio": [
+    {"name":"LinkFree","description":"Projeto de organização de links e presença digital.","status":"Projeto do portfólio","url":""},
+    {"name":"CobraFlux","description":"Projeto de organização e gestão de cobranças.","status":"Em desenvolvimento","url":""},
+    {"name":"LandingPRO","description":"Projeto voltado a páginas de apresentação e conversão.","status":"Projeto do portfólio","url":""},
+    {"name":"QR Studio","description":"Projeto de ferramentas para códigos QR.","status":"Projeto do portfólio","url":""}
+  ]
+}
