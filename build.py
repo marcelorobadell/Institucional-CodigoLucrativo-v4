@@ -87,6 +87,8 @@ from refine import refine
 refine(P,C)
 from hierarchy import apply
 apply(P,page,section,heading,grid,card,actions,btn,img,portfolio_html,proof,student,cta)
+from showcase import render
+project_names = render(P, C["portfolio"], contact_links)
 NAV=[('','Início'),('institucional','Empresa'),('produtos','Soluções'),('recursos-premium','Recursos Premium'),('portfolio','Portfólio'),('parcerias','Parcerias')]
 def path(s):return '/'+s+'/' if s else '/'
 def brand():return '<a class="brand" href="/" aria-label="Código Lucrativo — início"><img class="brand-logo" src="/assets/logo.png" width="1536" height="620" alt="Código Lucrativo" decoding="async"></a>'
@@ -111,7 +113,9 @@ for slug,p in P.items():
  title=e(p['title']); desc=e(p['desc']); robots='index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' if index else 'noindex,follow'
  head=f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}"><meta name="theme-color" content="#000105"><link rel="canonical" href="{url}"><link rel="icon" href="/assets/favicon.png" type="image/png" sizes="48x48"><meta property="og:locale" content="pt_BR"><meta property="og:type" content="website"><meta property="og:site_name" content="Código Lucrativo"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Código Lucrativo — conhecimento, tecnologia e direção"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="Código Lucrativo — conhecimento, tecnologia e direção"><script src="/assets/theme.js"></script><link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{data}</script><script src="/assets/site.js" defer></script></head>'''
  ph=('<section class="pagehead"><div class="shell"><nav class="crumb" aria-label="Localização"><a href="/">Início</a> / '+('<a href="/recursos-premium/">Recursos Premium</a> / ' if slug.startswith('recursos-premium/') else '')+e(p['title'].split(' | ')[0])+'</nav><div class="eyebrow">Código Lucrativo</div><h1>'+p['head']+'</h1><p class="lead">'+p['intro']+'</p></div></section>') if slug else ''
- html=head+'<body>'+header(slug)+'<main id="main">'+ph+p['body']+'</main>'+footer()+'</body></html>'
+ if slug in ('portfolio','contato'): ph=''
+ attrs = ' data-projects="' + project_names + '"' if slug=='contato' else ''
+ html=head+'<body>'+header(slug)+'<main id="main"'+attrs+'>'+ph+p['body']+'</main>'+footer()+'</body></html>'
  dest=D/'404.html' if slug=='404' else D/slug/'index.html';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(html,encoding='utf-8')
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\n'+('' if PREVIEW else 'Sitemap: '+BASE+'/sitemap.xml\n'),encoding='utf-8')
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+BASE+path(s)+'</loc></url>\n' for s,p in P.items() if not p['hidden'] and not PREVIEW)+'</urlset>\n',encoding='utf-8')

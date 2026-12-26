@@ -35,15 +35,15 @@ def make_preview(root, dist):
 const offline=JSON.parse(document.getElementById('offline-data').textContent);
 document.querySelectorAll('[data-offline-asset]').forEach(img=>{img.src=offline.assets[img.dataset.offlineAsset];img.removeAttribute('data-offline-asset');});
 function showRoute(){
- const key=location.hash.slice(1)||'/'; if(key==='main')return;
+ const [key,args]= (location.hash.slice(1)||'/').split('?'); if(key==='main')return;
  const p=offline.pages[key]||offline.pages['/404.html'];
  document.title=p.title+' — Preview offline';
  document.getElementById('offline-root').innerHTML=p.body.replace(/OFFLINE_ASSET:(\\/assets\\/[^"<>]+)"/g,(m,key)=>offline.assets[key]+'"');
- window.scrollTo({top:0,left:0,behavior:"instant"}); initPage();
+ window.scrollTo({top:0,left:0,behavior:"instant"}); mount(args);
  const main=document.getElementById('main');if(main){main.tabIndex=-1;main.focus({preventScroll:true});}
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#main"]');if(!a)return;e.preventDefault();const main=document.getElementById('main');if(main){main.tabIndex=-1;main.focus();main.scrollIntoView();}});
-window.addEventListener('hashchange',showRoute);if(location.hash&&location.hash!=='#/')showRoute();
+window.addEventListener('hashchange',showRoute);if(location.hash&&location.hash!=='#/')showRoute();else mount('');
 '''
     html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Código Lucrativo — Preview offline</title><script>'+theme+'</script><style>'+css+'</style></head><body><div id="offline-root">'+initial+'</div><script type="application/json" id="offline-data">'+payload+'</script><script>'+js+'\n'+router+'</script></body></html>'
     (root/'preview.html').write_text(html,encoding='utf-8')

@@ -8,9 +8,92 @@
   "cnpj": "",
   "testimonials": [],
   "portfolio": [
-    {"name":"LinkFree","description":"Projeto de organização de links e presença digital.","status":"Projeto do portfólio","url":""},
-    {"name":"CobraFlux","description":"Projeto de organização e gestão de cobranças.","status":"Em desenvolvimento","url":""},
-    {"name":"LandingPRO","description":"Projeto voltado a páginas de apresentação e conversão.","status":"Projeto do portfólio","url":""},
-    {"name":"QR Studio","description":"Projeto de ferramentas para códigos QR.","status":"Projeto do portfólio","url":""}
+    {
+      "name": "QR Cash Game",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 4,
+      "description": "Um jogo gratuito para Android com desafios a partir de notinhas de supermercado.",
+      "details": "Escaneie o QR Code de uma nota elegível, acompanhe a análise e consulte as recompensas na QR Wallet. As moedas são exclusivas do jogo e não permitem saques.",
+      "category": "Jogos",
+      "image": "qr.webp",
+      "label": "Jogo Android"
+    },
+    {
+      "name": "Tartaruga",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 5,
+      "description": "Organize contas, dívidas e lembretes pelo celular.",
+      "details": "O agente financeiro pessoal para Android permite separar despesas por categoria e acompanhar os vencimentos do mês.",
+      "category": "Aplicativos",
+      "image": "tart.webp",
+      "label": "Finanças pessoais"
+    },
+    {
+      "name": "Método VDI",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 8,
+      "description": "Treinamento para quem quer desenvolver um projeto digital.",
+      "details": "Conheça o conteúdo, as condições e as orientações para alunos em Recursos Premium.",
+      "category": "Educação",
+      "image": "method.webp",
+      "label": "Formação digital"
+    },
+    {
+      "name": "LinkFree",
+      "description": "Reúna seus links em uma página de apresentação.",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 0,
+      "details": "Organize redes sociais, canais de atendimento e páginas de produtos em um endereço para compartilhar.",
+      "category": "Web"
+    },
+    {
+      "name": "CobraFlux",
+      "description": "Organize cobranças e acompanhe pendências.",
+      "status": "Em desenvolvimento",
+      "url": "",
+      "id": 1,
+      "details": "O projeto está em desenvolvimento e tem como objetivo facilitar o acompanhamento das cobranças de um negócio.",
+      "category": "Sistemas"
+    },
+    {
+      "name": "LandingPRO",
+      "description": "Apresente uma oferta em uma página de venda.",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 2,
+      "details": "Explique o que o produto oferece e oriente o visitante até a próxima ação, como solicitar um orçamento.",
+      "category": "Web"
+    },
+    {
+      "name": "QR Studio",
+      "description": "Trabalhe com códigos QR em materiais digitais e impressos.",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 3,
+      "details": "A proposta é facilitar o acesso a conteúdos digitais a partir de um código QR.",
+      "category": "Ferramentas"
+    },
+    {
+      "name": "GroupHelpBot",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 6,
+      "description": "Automatize rotinas de grupos no WhatsApp.",
+      "details": "O bot auxilia os administradores nas tarefas de moderação e organização de comunidades.",
+      "category": "Ferramentas"
+    },
+    {
+      "name": "Elite User Panel",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 7,
+      "description": "Gerencie usuários e acessos em um painel.",
+      "details": "Consulte perfis, visualize modelos e mantenha anotações no mesmo ambiente de administração.",
+      "category": "Sistemas"
+    }
   ]
 }
