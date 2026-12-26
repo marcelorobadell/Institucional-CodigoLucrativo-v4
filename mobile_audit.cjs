@@ -1,0 +1,47 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const base='https://marcelorobadell.github.io/Institucional-CodigoLucrativo-v4/';
+const cases=[
+ ['celular-compacto',320,568,true],['celular',360,800,true],
+ ['celular-grande',393,852,true],['celular-paisagem',852,393,true],
+ ['tablet-retrato',768,1024,true],['tablet-paisagem',1024,768,true],
+ ['tablet-grande',820,1180,true]
+];
+(async()=>{
+ fs.mkdirSync('auditoria-capturas',{recursive:true});
+ const browser=await chromium.launch({headless:true});
+ let results=[];
+ for(const [name,width,height,touch] of cases){
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:touch,isMobile:true,reducedMotion:'reduce'});
+  const page=await context.newPage(), errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  try{
+   await page.goto(base,{waitUntil:'networkidle',timeout:45000});
+   await page.waitForTimeout(600);
+   const info=await page.evaluate(()=>{
+    const box=e=>{let b=e.getBoundingClientRect();return {x:Math.round(b.x),y:Math.round(b.y),width:Math.round(b.width),height:Math.round(b.height)}};
+    let track=document.querySelector('.works'), tile=track?.querySelector('.tile'), img=tile?.querySelector('img'), menu=document.querySelector('.menu');
+    return {viewport:innerWidth,docWidth:document.documentElement.scrollWidth,header:box(document.querySelector('header')),tile:tile&&box(tile),img:img&&box(img),imgNatural:img&&[img.naturalWidth,img.naturalHeight],imgFit:img&&getComputedStyle(img).objectFit,menu:menu&&{display:getComputedStyle(menu).display,box:box(menu)},projects:document.querySelectorAll('.showcase .tile').length};
+   });
+   await page.screenshot({path:'auditoria-capturas/'+name+'-inicio.png',fullPage:true});
+   const next=page.getByRole('button',{name:'Próximo projeto'});
+   const before=await page.locator('.showcase .works .tile').first().innerText();
+   await next.click();await page.waitForTimeout(800);
+   const after=await page.locator('.showcase .works .tile').first().innerText();
+   let menuOk=null;
+   if(info.menu?.display!=='none'){await page.locator('.menu').click();menuOk=await page.locator('.menu').getAttribute('aria-expanded');await page.locator('.menu').click();}
+   await page.getByRole('link',{name:/Pedir orçamento/}).click();
+   let contact={url:page.url(),title:await page.locator('h1').innerText(),send:await page.getByRole('button',{name:/Enviar|WhatsApp/i}).count(),download:await page.getByRole('button',{name:'Baixar briefing'}).count()};
+   await page.screenshot({path:'auditoria-capturas/'+name+'-contato.png',fullPage:true});
+   await page.goto(base+'portfolio/',{waitUntil:'networkidle',timeout:45000});
+   await page.getByLabel('Buscar projeto').fill('Tartaruga');
+   const filterVisible=await page.locator('.work:visible').count();
+   const portWidth=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
+   results.push({name,width,height,info,carouselChanged:before!==after,menuExpanded:menuOk,contact,filterVisible,portWidth,errors});
+  }catch(e){results.push({name,width,height,error:e.message,errors})}
+  await context.close();
+ }
+ await browser.close();
+ fs.writeFileSync('auditoria-capturas/resultados.json',JSON.stringify(results,null,2));
+ console.log('AUDITORIA_RESULTADOS='+JSON.stringify(results));
+})().catch(e=>{console.error(e);process.exit(1)});
