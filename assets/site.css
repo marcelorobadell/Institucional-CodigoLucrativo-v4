@@ -426,3 +426,5 @@ body:has(main .showcase) main > section.section { padding-block: clamp(56px, 7vw
 .tile-placeholder { display: grid; place-items: center; width: 100%; aspect-ratio: 2.25; background: var(--panel2); color: var(--accent); }
 .tile-placeholder svg { width: 48px; height: 48px; }
 @media (max-width: 600px) { body:has(main .showcase) main > section.section { padding-block: 52px; } }
+
+body .showcase .portfolio-top .tile img[src*="linkfree.png"] { object-fit: contain; background: #061425; }
