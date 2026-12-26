@@ -428,3 +428,36 @@ body:has(main .showcase) main > section.section { padding-block: clamp(56px, 7vw
 @media (max-width: 600px) { body:has(main .showcase) main > section.section { padding-block: 52px; } }
 
 body .showcase .portfolio-top .tile img[src*="linkfree.png"] { object-fit: contain; background: #061425; }
+
+/* Imagens completas nos projetos em destaque. */
+body .showcase .portfolio-top .tile:has(> img) > div {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+body .showcase .portfolio-top .tile > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+body .showcase .portfolio-top .tile:hover > img { transform: none; }
+body .showcase .slide-controls { gap: 4px; }
+body .showcase .slide-controls button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-color: transparent;
+  font-size: 18px;
+}
+body .showcase .slide-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}

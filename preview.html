@@ -457,6 +457,39 @@ body:has(main .showcase) main > section.section { padding-block: clamp(56px, 7vw
 @media (max-width: 600px) { body:has(main .showcase) main > section.section { padding-block: 52px; } }
 
 body .showcase .portfolio-top .tile img[src*="linkfree.png"] { object-fit: contain; background: #061425; }
+
+/* Imagens completas nos projetos em destaque. */
+body .showcase .portfolio-top .tile:has(> img) > div {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+body .showcase .portfolio-top .tile > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+body .showcase .portfolio-top .tile:hover > img { transform: none; }
+body .showcase .slide-controls { gap: 4px; }
+body .showcase .slide-controls button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-color: transparent;
+  font-size: 18px;
+}
+body .showcase .slide-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
 </style></head><body><div id="offline-root"><a class="skip" href="#main">Pular para o conteúdo</a><header class="header"><div class="shell nav"><a class="brand" href="#/" aria-label="Código Lucrativo — início"><img class="brand-logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-offline-asset="/assets/logo.png" width="1536" height="620" alt="Código Lucrativo" decoding="async"></a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button><nav class="navlinks" id="navlinks" aria-label="Navegação principal"><a href="#/" aria-current="page">Início</a><a href="#/institucional/">Empresa</a><a href="#/produtos/">Soluções</a><a href="#/recursos-premium/">Recursos Premium</a><a href="#/portfolio/">Portfólio</a><a href="#/parcerias/">Parcerias</a><a class="only-mobile" href="#/contato/">Contato</a></nav><a class="btn primary small" href="#/contato/">Contato ↗</a></div></header><main id="main"><section class="hero">
 <div class="shell hero-grid">
 <div>
