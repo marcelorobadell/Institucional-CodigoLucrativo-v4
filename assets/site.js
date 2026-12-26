@@ -94,7 +94,7 @@ function mount(args){
  const form=document.querySelector('#briefing');
  if(form&&args){const q=new URLSearchParams(args),i=q.get('p');
  if(q.has('parceria'))form.elements.assunto.value='Parceria';
- if(i!==null&&Object.prototype.hasOwnProperty.call(names,i)){form.elements.assunto.value=['4','5'].includes(i)?'Aplicativo ou jogo':'Desenvolvimento de site ou sistema';form.elements.objetivo.value='Desenvolver um projeto semelhante ao '+names[i]}}
+ if(i!==null&&Object.prototype.hasOwnProperty.call(names,i)){form.elements.assunto.value=i==='5'?'Aplicativo ou jogo':'Desenvolvimento de site ou sistema';form.elements.objetivo.value='Desenvolver um projeto semelhante ao '+names[i]}}
 }
 function enhance(args){
  const q=new URLSearchParams(args),$=s=>app.querySelector(s);

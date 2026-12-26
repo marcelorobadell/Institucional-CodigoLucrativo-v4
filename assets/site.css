@@ -419,3 +419,10 @@ body main.home .hero .showcase{
 }
 body .home .showcase .portfolio-top{margin:0}
 body .home .showcase .portfolio-top .works{padding-block:7px}
+
+/* Separação entre seções da página inicial */
+body:has(main .showcase) main > section + section { border-top: 1px solid var(--line); }
+body:has(main .showcase) main > section.section { padding-block: clamp(56px, 7vw, 104px); }
+.tile-placeholder { display: grid; place-items: center; width: 100%; aspect-ratio: 2.25; background: var(--panel2); color: var(--accent); }
+.tile-placeholder svg { width: 48px; height: 48px; }
+@media (max-width: 600px) { body:has(main .showcase) main > section.section { padding-block: 52px; } }
