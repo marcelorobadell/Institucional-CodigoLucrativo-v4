@@ -26,6 +26,8 @@ const cases=[
    await page.screenshot({path:'auditoria-capturas/'+name+'-inicio.png',fullPage:true});
    const previewButton=page.getByRole('button',{name:/Ampliar imagem de Tartaruga/});
    const enlargeVisible=await previewButton.isVisible();
+   const buttonSize=await previewButton.evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth}));
+   if(buttonSize.width<110 || buttonSize.scrollWidth>buttonSize.clientWidth)throw Error('Botão ampliar cortado: '+JSON.stringify(buttonSize));
    await previewButton.click();
    const dialogVisible=await page.getByRole('dialog').isVisible();
    const dialogImage=page.locator('.project-preview img');
@@ -59,7 +61,7 @@ const cases=[
    await page.getByLabel('Buscar projeto').fill('Tartaruga');
    const filterVisible=await page.locator('.work:visible').count();
    const portWidth=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
-   results.push({name,width,height,info,enlargeVisible,dialogVisible,normalWidth,zoomWidth,carouselChanged:before!==after,menuExpanded:menuOk,contact,filterVisible,portWidth,errors});
+   results.push({name,width,height,info,enlargeVisible,buttonSize,dialogVisible,normalWidth,zoomWidth,carouselChanged:before!==after,menuExpanded:menuOk,contact,filterVisible,portWidth,errors});
   }catch(e){results.push({name,width,height,error:e.message,errors})}
   await context.close();
  }
