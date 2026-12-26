@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs');
-const base='https://marcelorobadell.github.io/Institucional-CodigoLucrativo-v4/';
+const base=process.env.BASE_URL||'https://marcelorobadell.github.io/Institucional-CodigoLucrativo-v4/';
 const cases=[
  ['celular-compacto',320,568,true],['celular',360,800,true],
  ['celular-grande',393,852,true],['celular-paisagem',852,393,true],
@@ -24,6 +24,11 @@ const cases=[
     return {viewport:innerWidth,docWidth:document.documentElement.scrollWidth,header:box(document.querySelector('header')),tile:tile&&box(tile),img:img&&box(img),imgNatural:img&&[img.naturalWidth,img.naturalHeight],imgFit:img&&getComputedStyle(img).objectFit,menu:menu&&{display:getComputedStyle(menu).display,box:box(menu)},projects:document.querySelectorAll('.showcase .tile').length};
    });
    await page.screenshot({path:'auditoria-capturas/'+name+'-inicio.png',fullPage:true});
+   const previewButton=page.getByRole('button',{name:/Ampliar imagem de Tartaruga/});
+   const enlargeVisible=await previewButton.isVisible();
+   await previewButton.click();
+   const dialogVisible=await page.getByRole('dialog').isVisible();
+   await page.getByRole('button',{name:'Fechar imagem ampliada'}).click();
    const next=page.getByRole('button',{name:'Próximo projeto'});
    const before=await page.locator('.showcase .works .tile').first().innerText();
    await next.click();await page.waitForTimeout(800);
@@ -37,7 +42,7 @@ const cases=[
    await page.getByLabel('Buscar projeto').fill('Tartaruga');
    const filterVisible=await page.locator('.work:visible').count();
    const portWidth=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
-   results.push({name,width,height,info,carouselChanged:before!==after,menuExpanded:menuOk,contact,filterVisible,portWidth,errors});
+   results.push({name,width,height,info,enlargeVisible,dialogVisible,carouselChanged:before!==after,menuExpanded:menuOk,contact,filterVisible,portWidth,errors});
   }catch(e){results.push({name,width,height,error:e.message,errors})}
   await context.close();
  }
