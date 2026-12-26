@@ -461,3 +461,35 @@ body .showcase .slide-controls button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -3px;
 }
+
+/* Todos os destaques seguem a proporção 16:9 da arte da Tartaruga. */
+body .showcase .portfolio-top .works { align-items: flex-start; }
+body .showcase .portfolio-top .works .tile {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  overflow: hidden;
+  justify-content: center;
+}
+body .showcase .portfolio-top .works .tile > img,
+body .showcase .portfolio-top .tile img[src*="linkfree.png"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+body .showcase .portfolio-top .tile > .tile-placeholder {
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 4px;
+}
+body .showcase .portfolio-top .tile:not(:has(> img)) > div:not(.tile-placeholder) {
+  flex: 0 0 auto;
+  padding: 6px 12px 12px;
+}
+@media (max-width: 360px) {
+  body .showcase .portfolio-top .tile p { font-size: 12px; line-height: 1.3; }
+}

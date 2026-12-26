@@ -19,7 +19,7 @@ for route, page in pages.items():
     dest = Path('dist') / route.lstrip('/')
     source = (dest / 'index.html' if dest.is_dir() else dest).read_text()
     for asset in re.findall('(?:src|href)="(/assets/[^"]+)"', source):
-        assert (Path('dist') / asset[1:]).is_file(), asset
+        assert (Path('dist') / urlsplit(asset).path[1:]).is_file(), asset
     assert 'href="#/' not in source
 portfolio = pages['/portfolio/']['body']
 names = json.loads(html.unescape(re.search('data-projects="([^"]+)"', pages['/contato/']['body'])[1]))
