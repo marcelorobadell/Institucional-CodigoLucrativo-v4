@@ -43,6 +43,18 @@ const cases=[
    await page.getByRole('link',{name:/Pedir orçamento/}).click();
    let contact={url:page.url(),title:await page.locator('h1').innerText(),send:await page.getByRole('button',{name:/Enviar|WhatsApp/i}).count(),download:await page.getByRole('button',{name:'Baixar briefing'}).count()};
    await page.screenshot({path:'auditoria-capturas/'+name+'-contato.png',fullPage:true});
+   const whatsapp=page.locator('a[data-contact="whatsapp"]');
+   if(await whatsapp.count()!==1)throw Error('Botão WhatsApp ausente');
+   await page.locator('[name=objetivo]').fill('Criar um site');
+   await page.locator('[name=detalhes]').fill('Apresentar serviços');
+   let target='';
+   await page.route('https://wa.me/**',route=>{target=route.request().url();return route.abort();});
+   await whatsapp.click({timeout:5000}).catch(()=>{});
+   if(!target)target=await whatsapp.getAttribute('href');
+   const parsed=new URL(target);
+   if(parsed.pathname!='/5599984843091' || !parsed.searchParams.get('text')?.includes('Criar um site') || !parsed.searchParams.get('text')?.includes('Apresentar serviços'))throw Error('WhatsApp não preencheu o contato e a mensagem corretamente: '+target);
+   contact.whatsappDestination=parsed.pathname;
+   contact.messagePrefilled=true;
    await page.goto(base+'portfolio/',{waitUntil:'networkidle',timeout:45000});
    await page.getByLabel('Buscar projeto').fill('Tartaruga');
    const filterVisible=await page.locator('.work:visible').count();
