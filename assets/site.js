@@ -166,6 +166,30 @@ if(app===document.body) mount(location.search);
    controls.innerHTML='<button aria-label="Projeto anterior">←</button><button></button><button aria-label="Próximo projeto">→</button>';
    track.after(controls);
    const [prev,toggle,next]=controls.children;
+   const enlarge=document.createElement('button');
+   enlarge.type='button';enlarge.className='project-enlarge';
+   controls.after(enlarge);
+   function updateEnlarge(){
+     const image=track.firstElementChild?.querySelector('img');
+     enlarge.hidden=!image;
+     if(image){enlarge.textContent='Ampliar imagem';enlarge.setAttribute('aria-label','Ampliar imagem de '+image.alt);}
+   }
+   enlarge.onclick=()=>{
+     const original=track.firstElementChild?.querySelector('img');
+     if(!original)return;
+     paused=true;update();
+     const dialog=document.createElement('dialog');
+     dialog.className='project-preview';
+     dialog.setAttribute('aria-label','Imagem ampliada de '+original.alt);
+     const close=document.createElement('button');close.type='button';close.textContent='Fechar';close.setAttribute('aria-label','Fechar imagem ampliada');
+     const img=original.cloneNode();img.removeAttribute('style');
+     const zoom=document.createElement('button');zoom.type='button';zoom.textContent='Aumentar imagem';zoom.setAttribute('aria-pressed','false');
+     zoom.onclick=()=>{const on=dialog.classList.toggle('is-zoomed');zoom.textContent=on?'Reduzir imagem':'Aumentar imagem';zoom.setAttribute('aria-pressed',String(on));};
+     dialog.append(close,zoom,img);document.body.append(dialog);
+     close.onclick=()=>dialog.close();dialog.onclose=()=>{dialog.remove();enlarge.focus();};
+     dialog.showModal();close.focus();
+   };
+   updateEnlarge();
    const motion=matchMedia('(prefers-reduced-motion: reduce)');
    let paused=motion.matches,hover=false,focus=false,visible=false,timer,busy=false,down=null,dragged=false;
    function schedule(){
@@ -184,7 +208,7 @@ if(app===document.body) mount(location.search);
      if(dir<0)track.prepend(track.lastElementChild);
      const finish=()=>{
        if(dir>0)track.append(track.firstElementChild);
-       busy=false;track.scrollLeft=0;schedule();
+       busy=false;track.scrollLeft=0;updateEnlarge();schedule();
      };
      if(motion.matches||!step){finish();return}
      const anim=[...track.children].map(el=>el.animate([{translate:(dir>0?0:-step)+'px 0'},{translate:(dir>0?-step:0)+'px 0'}],{duration:520,easing:'cubic-bezier(.22,.72,.25,1)'}));

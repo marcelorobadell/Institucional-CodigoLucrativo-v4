@@ -19,3 +19,9 @@ O diretório dist/ pressupõe hospedagem na raiz. Para homologar offline, abra p
 ## Alterações em 26/12/2026
 
 Catálogo reduzido a cinco projetos, destaques com espaços reservados para imagens, rodapé simplificado e separação visual entre seções da página inicial. As páginas de termos e privacidade permanecem acessíveis separadamente.
+
+## Revisão de experiência em celulares e tablets
+
+O carrossel permite ampliar a arte e aumentar a imagem dentro da visualização. Em tablets de até 1024 px, a arte recebe mais espaço, com dois cartões lado a lado em telas horizontais baixas. O contato usa o WhatsApp informado, com mensagem preparada pelo visitante e envio confirmado no próprio WhatsApp.
+
+O workflow da branch de auditoria testa os layouts em sete tamanhos, valida o menu, o carrossel, o botão de ampliação, o filtro e o endereço e texto do WhatsApp. A avaliação usa Chromium simulado e não substitui homologação em dispositivos reais.
