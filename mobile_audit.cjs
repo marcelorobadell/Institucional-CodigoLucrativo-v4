@@ -28,6 +28,11 @@ const cases=[
    const enlargeVisible=await previewButton.isVisible();
    await previewButton.click();
    const dialogVisible=await page.getByRole('dialog').isVisible();
+   const dialogImage=page.locator('.project-preview img');
+   const normalWidth=await dialogImage.evaluate(el=>el.getBoundingClientRect().width);
+   await page.getByRole('button',{name:'Aumentar imagem'}).click();
+   const zoomWidth=await dialogImage.evaluate(el=>el.getBoundingClientRect().width);
+   if(zoomWidth<=normalWidth)throw new Error('A ampliação não aumentou a imagem');
    await page.getByRole('button',{name:'Fechar imagem ampliada'}).click();
    const next=page.getByRole('button',{name:'Próximo projeto'});
    const before=await page.locator('.showcase .works .tile').first().innerText();
@@ -42,7 +47,7 @@ const cases=[
    await page.getByLabel('Buscar projeto').fill('Tartaruga');
    const filterVisible=await page.locator('.work:visible').count();
    const portWidth=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
-   results.push({name,width,height,info,enlargeVisible,dialogVisible,carouselChanged:before!==after,menuExpanded:menuOk,contact,filterVisible,portWidth,errors});
+   results.push({name,width,height,info,enlargeVisible,dialogVisible,normalWidth,zoomWidth,carouselChanged:before!==after,menuExpanded:menuOk,contact,filterVisible,portWidth,errors});
   }catch(e){results.push({name,width,height,error:e.message,errors})}
   await context.close();
  }
