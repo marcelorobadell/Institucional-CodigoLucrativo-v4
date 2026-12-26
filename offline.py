@@ -12,7 +12,7 @@ def make_preview(root, dist):
     pages={}
     for f in sorted(dist.rglob('*.html')):
         source=f.read_text(); title=re.search(r'<title>(.*?)</title>',source).group(1)
-        body=source.split('<body>',1)[1].rsplit('</body>',1)[0]
+        body=re.split(r'<body(?:\s[^>]*)?>',source,maxsplit=1)[1].rsplit('</body>',1)[0]
         body=re.sub(r'(src|href)="(/assets/[^"<>]+)"',lambda m:m[1]+'="'+embed(m[2])+'"',body)
         body=re.sub(r'href="(/[^"<>]*)"',lambda m:'href="#'+m[1]+'"',body)
         route='/'+str(f.relative_to(dist)).replace('index.html','');pages[route]={'title':title,'body':body}

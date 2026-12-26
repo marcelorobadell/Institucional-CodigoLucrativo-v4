@@ -23,10 +23,10 @@ for route, page in pages.items():
     assert 'href="#/' not in source
 portfolio = pages['/portfolio/']['body']
 names = json.loads(html.unescape(re.search('data-projects="([^"]+)"', pages['/contato/']['body'])[1]))
-assert len(names) == portfolio.count('class="work"') == 9
+assert len(names) == portfolio.count('class="work"') == 5
 for i, name in names.items():
     assert f'id="work{i}"' in portfolio and html.escape(name) in portfolio
     if i != '8':
         assert f'#/contato/?p={i}"' in portfolio
-assert set(re.findall(r'ver=(\d+)', pages['/']['body'])) == {'4','5','8'}
+assert set(re.findall(r'ver=(\d+)', pages['/']['body'])) == {'0','2','5','6','8'}
 print(len(pages), 'rotas,', links, 'links internos,', len(names), 'projetos')

@@ -9,17 +9,6 @@
   "testimonials": [],
   "portfolio": [
     {
-      "name": "QR Cash Game",
-      "status": "Projeto do portfólio",
-      "url": "",
-      "id": 4,
-      "description": "Um jogo gratuito para Android com desafios a partir de notinhas de supermercado.",
-      "details": "Escaneie o QR Code de uma nota elegível, acompanhe a análise e consulte as recompensas na QR Wallet. As moedas são exclusivas do jogo e não permitem saques.",
-      "category": "Jogos",
-      "image": "qr.webp",
-      "label": "Jogo Android"
-    },
-    {
       "name": "Tartaruga",
       "status": "Projeto do portfólio",
       "url": "",
@@ -29,6 +18,15 @@
       "category": "Aplicativos",
       "image": "tart.webp",
       "label": "Finanças pessoais"
+    },
+    {
+      "name": "LinkFree",
+      "description": "Reúna seus links em uma página de apresentação.",
+      "status": "Projeto do portfólio",
+      "url": "",
+      "id": 0,
+      "details": "Organize redes sociais, canais de atendimento e páginas de produtos em um endereço para compartilhar.",
+      "category": "Web"
     },
     {
       "name": "Método VDI",
@@ -42,24 +40,6 @@
       "label": "Formação digital"
     },
     {
-      "name": "LinkFree",
-      "description": "Reúna seus links em uma página de apresentação.",
-      "status": "Projeto do portfólio",
-      "url": "",
-      "id": 0,
-      "details": "Organize redes sociais, canais de atendimento e páginas de produtos em um endereço para compartilhar.",
-      "category": "Web"
-    },
-    {
-      "name": "CobraFlux",
-      "description": "Organize cobranças e acompanhe pendências.",
-      "status": "Em desenvolvimento",
-      "url": "",
-      "id": 1,
-      "details": "O projeto está em desenvolvimento e tem como objetivo facilitar o acompanhamento das cobranças de um negócio.",
-      "category": "Sistemas"
-    },
-    {
       "name": "LandingPRO",
       "description": "Apresente uma oferta em uma página de venda.",
       "status": "Projeto do portfólio",
@@ -69,15 +49,6 @@
       "category": "Web"
     },
     {
-      "name": "QR Studio",
-      "description": "Trabalhe com códigos QR em materiais digitais e impressos.",
-      "status": "Projeto do portfólio",
-      "url": "",
-      "id": 3,
-      "details": "A proposta é facilitar o acesso a conteúdos digitais a partir de um código QR.",
-      "category": "Ferramentas"
-    },
-    {
       "name": "GroupHelpBot",
       "status": "Projeto do portfólio",
       "url": "",
@@ -85,15 +56,6 @@
       "description": "Automatize rotinas de grupos no WhatsApp.",
       "details": "O bot auxilia os administradores nas tarefas de moderação e organização de comunidades.",
       "category": "Ferramentas"
-    },
-    {
-      "name": "Elite User Panel",
-      "status": "Projeto do portfólio",
-      "url": "",
-      "id": 7,
-      "description": "Gerencie usuários e acessos em um painel.",
-      "details": "Consulte perfis, visualize modelos e mantenha anotações no mesmo ambiente de administração.",
-      "category": "Sistemas"
     }
   ]
 }

@@ -9,7 +9,7 @@ const root = {};
 const ctx = {offline, document: {getElementById: id => id==='offline-root'?root:null},
  window:{scrollTo(){}}, mount: args => ctx.args=args, location:{}};
 vm.runInNewContext(js.slice(js.indexOf('function showRoute()'),js.indexOf("document.addEventListener('click',e=>{const a=e.target.closest('a[href=",js.indexOf('function showRoute()'))),ctx);
-for(const route of [...Object.keys(offline.pages),'/portfolio/?ver=4','/portfolio/?ver=5','/portfolio/?ver=8','/contato/?orcamento','/contato/?mentoria',...Array.from({length:8},(_,i)=>'/contato/?p='+i)]){
+for(const route of [...Object.keys(offline.pages),'/portfolio/?ver=0','/portfolio/?ver=5','/portfolio/?ver=8','/contato/?orcamento','/contato/?mentoria',...[0,2,5,6].map(i=>'/contato/?p='+i)]){
  ctx.location.hash='#'+route;
  ctx.showRoute();
  const [path,args]=route.split('?');

@@ -15,3 +15,7 @@ Execute na raiz do projeto.
 O teste de navegação usa um DOM simulado. Confira em navegador os carrosséis, filtros, ampliação, menu, tema, preenchimento e download do briefing, em telas pequenas e grandes. O compartilhamento depende do suporte do navegador. E-mail e WhatsApp continuam sem configuração.
 
 O diretório dist/ pressupõe hospedagem na raiz. Para homologar offline, abra preview.html regenerado. O arquivo versionado anteriormente pode estar desatualizado. Não publique dist/ em um subdiretório sem ajustar os caminhos absolutos.
+
+## Alterações em 26/12/2026
+
+Catálogo reduzido a cinco projetos, destaques com espaços reservados para imagens, rodapé simplificado e separação visual entre seções da página inicial. As páginas de termos e privacidade permanecem acessíveis separadamente.

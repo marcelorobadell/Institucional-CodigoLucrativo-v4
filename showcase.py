@@ -16,15 +16,16 @@ def render(pages, projects, contacts):
         name, desc, detail, category = (escape(project[key]) for key in
                                         ('name', 'description', 'details', 'category'))
         if project.get('image'):
-            style = "app-screen" if i in (4, 5) else "project-image"
+            style = "app-screen" if i == 5 else "project-image"
             image = f'<img class="{style}" src="/assets/{escape(project["image"])}" alt="{name}" decoding="async">'
             visual = f'<button class="visual" data-big="{i}" aria-label="Ampliar imagem de {name}">{image}<b>⤢</b></button>'
-            tiles.append(f'<a class="tile" href="/portfolio/?ver={i}">{image}<div>'
-                         f'<span class="index">{escape(project["label"])}</span>'
-                         f'<h3>{name} ↗︎</h3><p>{desc}</p></div></a>')
         else:
             icon = T / f'icon{i}.svg'
             visual = '<div class="symbol" aria-hidden="true">' + (icon.read_text() if icon.exists() else '') + '</div>'
+            image = '<div class="tile-placeholder" aria-hidden="true">' + (icon.read_text() if icon.exists() else '') + '</div>'
+        tiles.append(f'<a class="tile" href="/portfolio/?ver={i}">{image}<div>'
+                     f'<span class="index">{escape(project.get("label", project["category"]))}</span>'
+                     f'<h3>{name} ↗︎</h3><p>{desc}</p></div></a>')
         href, label = f'/contato/?p={i}', 'Quero um projeto semelhante'
         if i == 8:
             href, label = '/recursos-premium/metodo-vdi/', 'Conhecer o Método VDI'
